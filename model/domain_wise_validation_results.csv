@@ -1,0 +1,3 @@
+Domain,Precision,Recall,F1-Score
+Laptop,0.7304,0.7139,0.7221
+Restaurant,0.7491,0.8337,0.7891
