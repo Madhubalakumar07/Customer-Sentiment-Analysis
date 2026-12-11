@@ -1,0 +1,5 @@
+Component,Evaluation,Precision,Recall,F1 Score
+ATE - Weighted Fine-tuned BERT,Full ATE test set (Seqeval),0.8101,0.8511,0.8301
+ATE - Weighted Fine-tuned BERT,Common test subset (Exact Span),,,0.8303
+APC - Weighted BERT,Common test subset (Gold Aspects),,,0.56
+Complete ABSA Pipeline,Common test subset (Exact Tuple),0.5942,0.5899,0.5921
