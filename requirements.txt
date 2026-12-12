@@ -1,0 +1,8 @@
+torch
+transformers
+tokenizers
+gradio
+pandas
+numpy
+scikit-learn
+seqeval
