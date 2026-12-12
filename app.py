@@ -1,5 +1,6 @@
 
 import re
+import os
 import torch
 import gradio as gr
 import pandas as pd
@@ -651,5 +652,7 @@ with gr.Blocks(
 # ==========================================
 
 if __name__ == "__main__":
-
-    demo.launch()
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 10000))
+    )
