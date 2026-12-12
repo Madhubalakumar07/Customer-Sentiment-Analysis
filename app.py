@@ -3,8 +3,8 @@ import re
 import torch
 import gradio as gr
 import pandas as pd
+from huggingface_hub import hf_hub_download
 
-from pathlib import Path
 from transformers import (
     AutoTokenizer,
     AutoModelForTokenClassification,
@@ -15,16 +15,9 @@ from transformers import (
 # 1. PROJECT CONFIGURATION
 # ==========================================
 
-PROJECT_DIR = Path(__file__).resolve().parent
-
-ATE_CHECKPOINT = (
-    PROJECT_DIR / "model" / "best_absa_bert_weighted_finetuned.pt"
-)
-
-APC_CHECKPOINT = (
-    PROJECT_DIR / "model" /
-    "best_absa_bert_polarity_dropout_weighted_model.pt"
-)
+MODEL_REPO = "madhubalakumar0725/absa-bert-models"
+ATE_CHECKPOINT = "ate/best_absa_bert_weighted_finetuned.pt"
+APC_CHECKPOINT = "apc/best_absa_bert_polarity_dropout_weighted_model.pt"
 
 BASE_MODEL = "google-bert/bert-base-uncased"
 
@@ -68,7 +61,10 @@ ate_model = AutoModelForTokenClassification.from_pretrained(
 )
 
 ate_state = torch.load(
-    ATE_CHECKPOINT,
+    hf_hub_download(
+        repo_id=MODEL_REPO,
+        filename=ATE_CHECKPOINT
+    ),
     map_location=device,
     weights_only=True
 )
@@ -85,7 +81,10 @@ apc_model = AutoModelForSequenceClassification.from_pretrained(
 )
 
 apc_state = torch.load(
-    APC_CHECKPOINT,
+    hf_hub_download(
+        repo_id=MODEL_REPO,
+        filename=APC_CHECKPOINT
+    ),
     map_location=device,
     weights_only=True
 )
